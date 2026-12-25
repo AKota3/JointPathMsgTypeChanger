@@ -10,9 +10,9 @@ public:
     : Node("display_trajectory_to_joint_trajectory")
     {
         const auto input_topic =
-            this->declare_parameter<std::string>("input_topic", "/display_planned_path");
+            this->declare_parameter<std::string>("input_topic", "/zx200/display_planned_path");
         const auto output_topic =
-            this->declare_parameter<std::string>("output_topic", "/joint_path_pla");
+            this->declare_parameter<std::string>("output_topic", "/output/zx200_joint__plan");
 
         sub_ = this->create_subscription<moveit_msgs::msg::DisplayTrajectory>(
             input_topic, 10,

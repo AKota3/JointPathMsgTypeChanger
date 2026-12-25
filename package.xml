@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <package format="3">
-  <name>moveit_displaytrajectory_to_jointstate</name>
+  <name>joint_path_msg_type_changer</name>
   <version>0.0.1</version>
-  <description>Convert MoveIt DisplayTrajectory to sensor_msgs/JointState</description>
+  <description>Convert MoveIt DisplayTrajectory to trajectory_msgs/JointTrajectory</description>
 
   <maintainer email="your@mail.com">yourname</maintainer>
   <license>Apache-2.0</license>

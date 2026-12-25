@@ -3,15 +3,15 @@
 #include "sensor_msgs/msg/joint_state.hpp"
 #include "trajectory_msgs/msg/joint_trajectory.hpp"
 
-class DisplayTrajectoryToJointTrajectory : public rclcpp::Node
+class DisplayTrajectoryToJointTrajectoryNode : public rclcpp::Node
 {
 public:
-    DisplayTrajectoryToJointTrajectory()
-    : Node("displaytrajectory_to_jointtrajectory")
+    DisplayTrajectoryToJointTrajectoryNode()
+    : Node("display_trajectory_to_joint_trajectory")
     {
         sub_ = this->create_subscription<moveit_msgs::msg::DisplayTrajectory>(
             "/display_planned_path", 10,
-            std::bind(&DisplayTrajectoryToJointTrajectory::callback, this, std::placeholders::_1));
+            std::bind(&DisplayTrajectoryToJointTrajectoryNode::callback, this, std::placeholders::_1));
 
         pub_ = this->create_publisher<trajectory_msgs::msg::JointTrajectory>(
             "/joint_path_pla", 10);
@@ -62,7 +62,7 @@ private:
 int main(int argc, char** argv)
 {
     rclcpp::init(argc, argv);
-    rclcpp::spin(std::make_shared<DisplayTrajectoryToJointTrajectory>());
+    rclcpp::spin(std::make_shared<DisplayTrajectoryToJointTrajectoryNode>());
     rclcpp::shutdown();
     return 0;
 }

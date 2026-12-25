@@ -9,14 +9,20 @@ public:
     DisplayTrajectoryToJointTrajectoryNode()
     : Node("display_trajectory_to_joint_trajectory")
     {
+        const auto input_topic =
+            this->declare_parameter<std::string>("input_topic", "/display_planned_path");
+        const auto output_topic =
+            this->declare_parameter<std::string>("output_topic", "/joint_path_pla");
+
         sub_ = this->create_subscription<moveit_msgs::msg::DisplayTrajectory>(
-            "/display_planned_path", 10,
+            input_topic, 10,
             std::bind(&DisplayTrajectoryToJointTrajectoryNode::callback, this, std::placeholders::_1));
 
         pub_ = this->create_publisher<trajectory_msgs::msg::JointTrajectory>(
-            "/joint_path_pla", 10);
+            output_topic, 10);
 
-        RCLCPP_INFO(this->get_logger(), "Converter node started.");
+        RCLCPP_INFO(this->get_logger(), "Converter node started. (%s -> %s)",
+                    sub_->get_topic_name(), pub_->get_topic_name());
     }
 
 

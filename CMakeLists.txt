@@ -19,5 +19,8 @@ ament_target_dependencies(
 install(TARGETS display_trajectory_to_joint_trajectory_node
   DESTINATION lib/${PROJECT_NAME})
 
+install(DIRECTORY launch
+  DESTINATION share/${PROJECT_NAME})
+
 ament_package()
 
